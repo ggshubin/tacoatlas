@@ -138,7 +138,9 @@
     color: #b8d08a; border-radius: 14px; padding: 18px; font-size: 16px; font-weight: 600;
   }
   .signup.done .form-row, .signup.done .form-note { display: none; }
-  .signup.done .success { display: flex; }
+  .signup.done .success { display: grid; line-height: 1.5; }
+  .signup.done .beta-banner { display: none; }
+  .signup .success a { color: var(--cream); padding: 10px 0; text-decoration: underline; }
   .beta-full {
     display: none; align-items: center; gap: 10px;
     background: rgba(168,51,30,0.10); border: 1px solid rgba(168,51,30,0.38);
@@ -420,8 +422,15 @@
           <input type="email" id="email" placeholder="you@email.com" required aria-label="Email address" />
           <button class="btn" type="submit">Join the beta</button>
         </div>
-        <p class="form-note">Use your Google account email — that's how we send your Play Store beta invite.</p>
-        <div class="success">★ &nbsp;You're on the list. We'll send your Play Store beta invite soon.</div>
+        <p class="form-note">Use your Google Play email. Available in the US, Canada, and Mexico.</p>
+        <div class="success" role="status">
+          <strong>Finish joining with your Play Store account</strong>
+          <a href="https://groups.google.com/g/tacoatlas-android-testers" target="_blank" rel="noopener">1. Join the Google Group</a>
+          <span>Choose Join group, confirm, then come back here.</span>
+          <a href="https://play.google.com/apps/testing/com.tacooatlas.app" target="_blank" rel="noopener">2. Join the Google Play test</a>
+          <span>Install TacoAtlas and save a favorite spot. Stay enrolled for at least 14 days. Already in the closed test? Stay enrolled.</span>
+          <span>If Play says the app is unavailable, check your account and retry step 2 later. Google may still be processing access.</span>
+        </div>
         <div class="beta-full">🌮 &nbsp;All 20 beta spots are claimed. iOS is up next — stay tuned.</div>
       </form>
 
@@ -526,15 +535,22 @@
         <input type="email" id="email2" placeholder="you@email.com" required aria-label="Email address" />
         <button class="btn" type="submit">Claim a beta seat</button>
       </div>
-      <p class="form-note">Use your Google account email — that's how we send your Play Store beta invite.</p>
-      <div class="success">★ &nbsp;You're on the list. We'll send your Play Store beta invite soon.</div>
+      <p class="form-note">Use your Google Play email. Available in the US, Canada, and Mexico.</p>
+      <div class="success" role="status">
+          <strong>Finish joining with your Play Store account</strong>
+          <a href="https://groups.google.com/g/tacoatlas-android-testers" target="_blank" rel="noopener">1. Join the Google Group</a>
+          <span>Choose Join group, confirm, then come back here.</span>
+          <a href="https://play.google.com/apps/testing/com.tacooatlas.app" target="_blank" rel="noopener">2. Join the Google Play test</a>
+          <span>Install TacoAtlas and save a favorite spot. Stay enrolled for at least 14 days. Already in the closed test? Stay enrolled.</span>
+          <span>If Play says the app is unavailable, check your account and retry step 2 later. Google may still be processing access.</span>
+        </div>
       <div class="beta-full">🌮 &nbsp;All 20 beta spots are claimed. iOS is up next — stay tuned.</div>
     </form>
 
     <div class="store">
       <div class="store-head">
         <span class="soon-stamp" style="background: var(--cilantro); color: #fff;"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Android Beta</span>
-        <span class="store-cap"><b>Android beta is live.</b> iOS is coming soon. Beta seats get the first Play Store invite.</span>
+        <span class="store-cap"><b>Android beta is live.</b> iOS is coming soon. Get both signup links immediately.</span>
       </div>
       <div class="badges" aria-hidden="true">
         <span class="badge-beta"><span class="badge-label">Beta</span><img src="assets/googleplay.png" alt="Google Play (beta)" /></span>
@@ -555,12 +571,12 @@
     var KEY = 'tacoatlas_beta_signup';
 
     function markAllDone() {
-      document.querySelectorAll('.signup').forEach(function (f) { f.classList.add('done'); });
+      document.querySelectorAll('.signup').forEach(function (f) { f.classList.remove('full'); f.classList.add('done'); });
     }
 
     function markAllFull() {
       document.querySelectorAll('.signup').forEach(function (f) {
-        f.classList.remove('done');
+        if (f.classList.contains('done')) return;
         f.classList.add('full');
       });
       setSpotCount(0);
@@ -595,7 +611,7 @@
     function wire(formId, emailId) {
       var form = document.getElementById(formId);
       if (!form) return;
-      if (localStorage.getItem(KEY)) form.classList.add('done');
+      try { if (localStorage.getItem(KEY)) form.classList.add('done'); } catch {}
 
       form.addEventListener('submit', function (e) {
         e.preventDefault();
@@ -620,7 +636,7 @@
         .then(function (res) { return res.json(); })
         .then(function (data) {
           if (data.success) {
-            localStorage.setItem(KEY, email);
+            try { localStorage.setItem(KEY, '1'); } catch {}
             markAllDone();
             var cur = parseInt(document.getElementById('bc1').textContent, 10);
             if (!isNaN(cur)) setSpotCount(Math.max(0, cur - 1));

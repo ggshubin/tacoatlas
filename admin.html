@@ -154,9 +154,9 @@
 
   <!-- Approve form -->
   <div class="approve-section" id="approveSection">
-    <label style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8c7e66; display:block; margin-bottom:8px;">Email to approve</label>
+    <label style="font-size:12px; letter-spacing:0.1em; text-transform:uppercase; color:#8c7e66; display:block; margin-bottom:8px;">Resend signup instructions to a tester who requested them.</label>
     <input type="email" id="email" placeholder="user@example.com" autocomplete="off">
-    <button id="sendBtn" onclick="sendApproval()">Send Install Email</button>
+    <button id="sendBtn" onclick="sendApproval()">Send Closed Test Invite</button>
     <div class="result" id="approveResult"></div>
 
     <div class="history" id="history">
@@ -264,7 +264,7 @@
     }
 
     btn.disabled = false;
-    btn.textContent = 'Send Install Email';
+    btn.textContent = 'Send Closed Test Invite';
   }
 
   // Enter key support
